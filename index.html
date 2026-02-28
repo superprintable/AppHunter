@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AppHunter | Discover and Launch Products</title>
+  <meta name="description" content="AppHunter is a Product Hunt-style platform to discover, upvote, and launch new products." />
+  <meta name="keywords" content="AppHunter, product launch, startup tools, fonts, quotes, printables" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://example.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AppHunter | Discover and Launch Products" />
+  <meta property="og:description" content="Discover and upvote top launches on AppHunter." />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:site_name" content="AppHunter" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AppHunter | Discover and Launch Products" />
+  <meta name="twitter:description" content="Product Hunt-style launch feed powered by vanilla JS." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./dist/output.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "AppHunter",
+    "url": "https://example.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://example.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body class="min-h-screen bg-[#f7f8fc] text-ink antialiased">
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -left-20 top-[-6rem] h-72 w-72 rounded-full bg-orange-300/35 blur-3xl"></div>
+    <div class="absolute right-[-4rem] top-[-4rem] h-64 w-64 rounded-full bg-cyan-300/30 blur-3xl"></div>
+    <div class="absolute bottom-[-8rem] left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-fuchsia-300/20 blur-3xl"></div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
+    <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="#" class="inline-flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-orange-500 text-sm font-black text-white">AH</span>
+        <span class="text-xl font-black tracking-tight">AppHunter</span>
+      </a>
+      <nav class="hidden items-center gap-2 sm:flex">
+        <a href="#feed" class="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Explore</a>
+        <a href="#latest" class="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Latest</a>
+        <a href="#submit" class="rounded-full bg-gradient-to-r from-brand to-orange-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-110">Submit Product</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1.72fr_1fr]">
+    <section class="space-y-4" aria-labelledby="feed-title">
+      <section data-reveal class="reveal overflow-hidden rounded-3xl border border-white/70 bg-white/80 p-6 shadow-glow backdrop-blur-xl sm:p-8">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-orange-700">
+          <span class="inline-block h-2 w-2 rounded-full bg-brand"></span>
+          2026 Product Radar
+        </div>
+        <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <h1 id="feed-title" class="text-3xl font-black leading-tight sm:text-5xl">A sharper feed for launches, creative sites, and AI tools</h1>
+            <p class="mt-3 max-w-2xl text-slate-600">Clean ranking, real links, and fast interactions. Built for makers who want signal, not clutter.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-3"><p class="text-xs text-slate-500">Products</p><p class="text-lg font-extrabold">18</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-3"><p class="text-xs text-slate-500">Live Votes</p><p class="text-lg font-extrabold">1.9k+</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-3"><p class="text-xs text-slate-500">Focus</p><p class="text-lg font-extrabold">AI + Creative</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-3"><p class="text-xs text-slate-500">Deploy</p><p class="text-lg font-extrabold">Vercel</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="latest" data-reveal class="reveal rounded-2xl border border-white/70 bg-white/80 p-4 shadow-glow backdrop-blur-xl">
+        <h2 class="text-sm font-extrabold uppercase tracking-[0.2em] text-slate-500">Latest Added And Deployed</h2>
+        <ul class="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+          <li class="rounded-xl border border-slate-200 bg-white px-3 py-2">Claude Cowork update: February 25, 2026</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-3 py-2">Codex app (Codex Cowork): February 2, 2026</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-3 py-2">Nano Banana 2: February 26, 2026</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-3 py-2">Perplexity Comet: launched July 9, 2025</li>
+        </ul>
+      </section>
+
+      <section data-reveal class="reveal rounded-2xl border border-white/70 bg-white/85 p-4 shadow-glow backdrop-blur-xl">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Feed tabs">
+          <button class="feed-tab rounded-full bg-gradient-to-r from-brand to-orange-500 px-4 py-2 text-sm font-semibold text-white shadow" data-tab="today" aria-selected="true">Today</button>
+          <button class="feed-tab rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700" data-tab="week" aria-selected="false">This Week</button>
+          <button class="feed-tab rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700" data-tab="upcoming" aria-selected="false">Upcoming</button>
+        </div>
+        <label for="search" class="sr-only">Search products</label>
+        <input id="search" type="search" placeholder="Search products, tags, domains..." class="mt-3 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none ring-brand/20 transition placeholder:text-slate-400 focus:ring" />
+      </section>
+
+      <section id="feed" class="space-y-3" aria-live="polite">
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="Claude Cowork" data-tags="anthropic claude cowork enterprise" data-votes="432">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Claude Cowork"><span class="text-brand">▲</span><span class="vote-count">432</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://www.theverge.com/ai-artificial-intelligence/883707/anthropic-claude-cowork-updates" target="_blank" rel="noopener noreferrer" title="Claude Cowork latest update" class="hover:text-brand hover:underline">Claude Cowork</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Enterprise workflow update with app integrations and cross-tool automation.</p>
+              <a href="https://www.theverge.com/ai-artificial-intelligence/883707/anthropic-claude-cowork-updates" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Anthropic</span><span class="rounded-full bg-slate-100 px-2 py-1">#Claude</span><span class="rounded-full bg-slate-100 px-2 py-1">Deployed Feb 25, 2026</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="superprintable.com" data-tags="fonts quotes printables" data-votes="384">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote superprintable.com"><span class="text-brand">▲</span><span class="vote-count">384</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://superprintable.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">superprintable.com</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Premium library of fonts, quote packs, and printable assets for creators.</p>
+              <a href="https://superprintable.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Fonts</span><span class="rounded-full bg-slate-100 px-2 py-1">#Quotes</span><span class="rounded-full bg-slate-100 px-2 py-1">#Printables</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="Codex Cowork" data-tags="openai codex app cowork coding agent" data-votes="312">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Codex Cowork"><span class="text-brand">▲</span><span class="vote-count">312</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://openai.com/index/introducing-the-codex-app/" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Codex Cowork</a></h2>
+              <p class="mt-1 text-sm text-slate-600">OpenAI Codex app for parallel software agents and async collaboration workflows.</p>
+              <a href="https://openai.com/index/introducing-the-codex-app/" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#OpenAI</span><span class="rounded-full bg-slate-100 px-2 py-1">#Codex</span><span class="rounded-full bg-slate-100 px-2 py-1">Deployed Feb 2, 2026</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="creativetacos.com" data-tags="fonts quotes printables" data-votes="198">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote creativetacos.com"><span class="text-brand">▲</span><span class="vote-count">198</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://creativetacos.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">creativetacos.com</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Creative marketplace featuring fonts, quote bundles, and printable graphics.</p>
+              <a href="https://creativetacos.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Fonts</span><span class="rounded-full bg-slate-100 px-2 py-1">#Quotes</span><span class="rounded-full bg-slate-100 px-2 py-1">#Printables</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="week upcoming" data-name="Nano Banana 2" data-tags="google deepmind image model" data-votes="176">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Nano Banana 2"><span class="text-brand">▲</span><span class="vote-count">176</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Nano Banana 2</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Google DeepMind image model released with pro-level quality at Flash speed.</p>
+              <a href="https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Google</span><span class="rounded-full bg-slate-100 px-2 py-1">#ImageAI</span><span class="rounded-full bg-slate-100 px-2 py-1">Deployed Feb 26, 2026</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="upcoming" data-name="creativeultra.com" data-tags="fonts quotes printables" data-votes="137">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote creativeultra.com"><span class="text-brand">▲</span><span class="vote-count">137</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://creativeultra.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">creativeultra.com</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Upcoming launch: handcrafted fonts, quote packs, and printable kits.</p>
+              <a href="https://creativeultra.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Fonts</span><span class="rounded-full bg-slate-100 px-2 py-1">#Quotes</span><span class="rounded-full bg-slate-100 px-2 py-1">#Printables</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="week" data-name="Perplexity Comet" data-tags="perplexity comet browser ai search" data-votes="132">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Perplexity Comet"><span class="text-brand">▲</span><span class="vote-count">132</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://www.perplexity.ai/comet" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Perplexity Comet</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Perplexity AI browser for search and task automation in one interface.</p>
+              <a href="https://www.perplexity.ai/comet" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Perplexity</span><span class="rounded-full bg-slate-100 px-2 py-1">#BrowserAI</span><span class="rounded-full bg-slate-100 px-2 py-1">Launched Jul 9, 2025</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="upcoming" data-name="creativefinest.com" data-tags="fonts quotes printables" data-votes="126">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote creativefinest.com"><span class="text-brand">▲</span><span class="vote-count">126</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://creativefinest.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">creativefinest.com</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Fresh drop for premium fonts, quote art, and print-ready creator templates.</p>
+              <a href="https://creativefinest.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Fonts</span><span class="rounded-full bg-slate-100 px-2 py-1">#Quotes</span><span class="rounded-full bg-slate-100 px-2 py-1">#Printables</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="ShipFast" data-tags="boilerplate saas launch" data-votes="244">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote ShipFast"><span class="text-brand">▲</span><span class="vote-count">244</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://shipfa.st" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">ShipFast</a></h2>
+              <p class="mt-1 text-sm text-slate-600">SaaS boilerplate to ship fast with auth, payments, and starter architecture.</p>
+              <a href="https://shipfa.st" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#SaaS</span><span class="rounded-full bg-slate-100 px-2 py-1">#Boilerplate</span><span class="rounded-full bg-slate-100 px-2 py-1">#Startup</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="week upcoming" data-name="DataFast" data-tags="analytics dashboard metrics" data-votes="189">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote DataFast"><span class="text-brand">▲</span><span class="vote-count">189</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://datafa.st" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">DataFast</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Fast analytics dashboards for founders to monitor growth and MRR in one place.</p>
+              <a href="https://datafa.st" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Analytics</span><span class="rounded-full bg-slate-100 px-2 py-1">#Metrics</span><span class="rounded-full bg-slate-100 px-2 py-1">#SaaS</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="TrustMRR" data-tags="revenue subscriptions mrr" data-votes="173">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote TrustMRR"><span class="text-brand">▲</span><span class="vote-count">173</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://trustmrr.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">TrustMRR</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Subscription intelligence to track churn risk, MRR quality, and revenue health.</p>
+              <a href="https://trustmrr.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#MRR</span><span class="rounded-full bg-slate-100 px-2 py-1">#Revenue</span><span class="rounded-full bg-slate-100 px-2 py-1">#Subscriptions</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="Framer" data-tags="website design no-code" data-votes="221">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Framer"><span class="text-brand">▲</span><span class="vote-count">221</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://www.framer.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Framer</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Design and publish high-performance websites with visual editing and CMS.</p>
+              <a href="https://www.framer.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#WebsiteBuilder</span><span class="rounded-full bg-slate-100 px-2 py-1">#Design</span><span class="rounded-full bg-slate-100 px-2 py-1">#NoCode</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="Supabase" data-tags="database backend auth" data-votes="233">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Supabase"><span class="text-brand">▲</span><span class="vote-count">233</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://supabase.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Supabase</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Open-source Firebase alternative with Postgres, auth, storage, and edge functions.</p>
+              <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Backend</span><span class="rounded-full bg-slate-100 px-2 py-1">#Postgres</span><span class="rounded-full bg-slate-100 px-2 py-1">#Developers</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="week" data-name="Vercel" data-tags="deployment frontend platform" data-votes="214">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Vercel"><span class="text-brand">▲</span><span class="vote-count">214</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Vercel</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Frontend cloud platform for instant preview deployments and global edge delivery.</p>
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Deploy</span><span class="rounded-full bg-slate-100 px-2 py-1">#Frontend</span><span class="rounded-full bg-slate-100 px-2 py-1">#Edge</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="week upcoming" data-name="PostHog" data-tags="product analytics feature flags" data-votes="196">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote PostHog"><span class="text-brand">▲</span><span class="vote-count">196</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://posthog.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">PostHog</a></h2>
+              <p class="mt-1 text-sm text-slate-600">All-in-one product OS with analytics, feature flags, experiments, and session replay.</p>
+              <a href="https://posthog.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#ProductAnalytics</span><span class="rounded-full bg-slate-100 px-2 py-1">#FeatureFlags</span><span class="rounded-full bg-slate-100 px-2 py-1">#Growth</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="Resend" data-tags="email api developer infrastructure" data-votes="201">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Resend"><span class="text-brand">▲</span><span class="vote-count">201</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://resend.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Resend</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Developer-first email API for transactional and product email at scale.</p>
+              <a href="https://resend.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#EmailAPI</span><span class="rounded-full bg-slate-100 px-2 py-1">#Developers</span><span class="rounded-full bg-slate-100 px-2 py-1">#Infrastructure</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="week upcoming" data-name="Cal.com" data-tags="scheduling calendar meetings" data-votes="167">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Cal.com"><span class="text-brand">▲</span><span class="vote-count">167</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://cal.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Cal.com</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Open scheduling infrastructure for teams, marketplaces, and booking workflows.</p>
+              <a href="https://cal.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Scheduling</span><span class="rounded-full bg-slate-100 px-2 py-1">#Calendar</span><span class="rounded-full bg-slate-100 px-2 py-1">#Ops</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="Lemon Squeezy" data-tags="payments saas billing" data-votes="184">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Lemon Squeezy"><span class="text-brand">▲</span><span class="vote-count">184</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://www.lemonsqueezy.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Lemon Squeezy</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Merchant of record platform for selling software, subscriptions, and digital products.</p>
+              <a href="https://www.lemonsqueezy.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#Payments</span><span class="rounded-full bg-slate-100 px-2 py-1">#Billing</span><span class="rounded-full bg-slate-100 px-2 py-1">#SaaS</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article data-reveal class="feed-item reveal rounded-2xl border border-white/70 bg-white/90 p-4 shadow-glow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-2xl" data-tab="today week" data-name="Linear" data-tags="project management product team" data-votes="208">
+          <div class="flex gap-4">
+            <button class="vote-btn flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700" aria-label="Upvote Linear"><span class="text-brand">▲</span><span class="vote-count">208</span></button>
+            <div class="min-w-0 flex-1">
+              <h2 class="truncate text-lg font-bold"><a href="https://linear.app" target="_blank" rel="noopener noreferrer" class="hover:text-brand hover:underline">Linear</a></h2>
+              <p class="mt-1 text-sm text-slate-600">Issue tracking and project planning for high-performance product teams.</p>
+              <a href="https://linear.app" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">Visit Site</a>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-slate-600"><span class="rounded-full bg-slate-100 px-2 py-1">#ProjectManagement</span><span class="rounded-full bg-slate-100 px-2 py-1">#Product</span><span class="rounded-full bg-slate-100 px-2 py-1">#Teams</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <p id="emptyState" class="hidden rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-500">No products match this filter.</p>
+    </section>
+
+    <aside class="space-y-4">
+      <section data-reveal class="reveal rounded-2xl border border-white/70 bg-white/85 p-5 shadow-glow backdrop-blur-xl">
+        <h3 class="text-sm font-extrabold uppercase tracking-[0.2em] text-slate-500">Top Makers</h3>
+        <ol class="mt-3 space-y-2 text-sm">
+          <li class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2"><span>Nila Kapoor</span><span class="font-semibold text-slate-500">1,142</span></li>
+          <li class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2"><span>Dev Raman</span><span class="font-semibold text-slate-500">970</span></li>
+          <li class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2"><span>Ishan Mehra</span><span class="font-semibold text-slate-500">888</span></li>
+        </ol>
+      </section>
+
+      <section data-reveal class="reveal rounded-2xl border border-white/70 bg-white/85 p-5 shadow-glow backdrop-blur-xl">
+        <h3 class="text-sm font-extrabold uppercase tracking-[0.2em] text-slate-500">Trending Topics</h3>
+        <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="rounded-full bg-slate-100 px-3 py-1">Fonts</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1">Quotes</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1">Printables</span>
+          <span class="rounded-full bg-slate-100 px-3 py-1">AI Tools</span>
+        </div>
+      </section>
+
+      <section id="submit" data-reveal class="reveal rounded-2xl border border-white/70 bg-white/85 p-5 shadow-glow backdrop-blur-xl">
+        <h3 class="text-lg font-black">Launch on AppHunter</h3>
+        <p class="mt-2 text-sm text-slate-600">Get your product in front of builders, designers, and early adopters.</p>
+        <a href="mailto:launch@apphunter.site" class="mt-4 inline-flex w-full justify-center rounded-xl bg-gradient-to-r from-brand to-orange-500 px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110">Request Launch Slot</a>
+      </section>
+    </aside>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

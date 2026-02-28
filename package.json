@@ -1,0 +1,21 @@
+{
+  "name": "apphunter",
+  "version": "1.0.0",
+  "description": "Product Hunt-style static site built with Tailwind CLI and vanilla JavaScript.",
+  "main": "script.js",
+  "scripts": {
+    "dev:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+  },
+  "keywords": [
+    "tailwindcss",
+    "vanilla-js",
+    "vercel"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
